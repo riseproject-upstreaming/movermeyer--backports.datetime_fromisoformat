@@ -112,16 +112,16 @@ jobs:
         run: |
           awk '{sub(/^version = ".*?"$/,"version = \"${{ env.version_to_use }}\""); print}' pyproject.toml > temp && mv temp pyproject.toml
 
-      - name: Set up QEMU # Needed to build aarch64 wheels, https://cibuildwheel.pypa.io/en/stable/faq/#emulation
+      - name: Set up QEMU # Needed to build aarch64 and riscv64 wheels, https://cibuildwheel.pypa.io/en/stable/faq/#emulation
         if: runner.os == 'Linux'
         uses: docker/setup-qemu-action@v3
         with:
           platforms: all
 
       - name: Build wheels
-        uses: pypa/cibuildwheel@v2.22.0
+        uses: pypa/cibuildwheel@v3.4.1
         env:
-          CIBW_ENABLE: pypy
+          CIBW_ENABLE: pypy pypy-eol
 
       - uses: actions/upload-artifact@v4
         with:
@@ -152,9 +152,9 @@ jobs:
         run: (Get-Content -path "pyproject.toml") | % { $_ -Replace '^version = ".*?"$', "version = `"$env:version_to_use`"" } |  Out-File "pyproject.toml"
 
       - name: Build wheels
-        uses: pypa/cibuildwheel@v2.22.0
+        uses: pypa/cibuildwheel@v3.4.1
         env:
-          CIBW_ENABLE: pypy
+          CIBW_ENABLE: pypy pypy-eol
 
       - uses: actions/upload-artifact@v4
         with:
