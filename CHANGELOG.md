@@ -25,7 +25,7 @@ However, starting in version 2, `backports.datetime_fromisoformat` will apply it
 
 ## Unreleased
 
-* Nil
+* Add support for riscv64 wheels
 
 ## Version 2.0.3
 
