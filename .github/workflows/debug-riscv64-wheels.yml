@@ -1,0 +1,32 @@
+name: "{debug} Validate Linux riscv64 wheels"
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build_wheels_riscv64:
+    name: Build and test Linux riscv64 wheels
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: all
+
+      - name: Build and test wheels
+        uses: pypa/cibuildwheel@v3.4.1
+        env:
+          CIBW_ENABLE: pypy pypy-eol
+          CIBW_ARCHS_LINUX: riscv64
+          CIBW_TEST_REQUIRES: pytest pytz
+          CIBW_TEST_COMMAND: pytest {project}/tests
+
+      - name: List built wheels
+        run: ls -la wheelhouse
